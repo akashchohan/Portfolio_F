@@ -11,7 +11,7 @@ const projects = [
       "Designed and assembled an optically detected magnetic resonance setup for NV-center magnetometry. Integrated RF generation, optical excitation, and lock-in detection to measure magnetic field variations at microtesla sensitivity. Work included PCB design for signal conditioning and Python-based data acquisition.",
     tags: ["Quantum Sensing", "RF Systems", "Signal Processing", "Python"],
     status: "Research Project",
-    github: "https://github.com/akashchohan/odmr-magnetometry",
+    github: "https://github.com/akashchohan/modular-odmr-silicon-carbide",
   },
   {
     title: "Real-Time Edge Inference Engine",
@@ -27,7 +27,7 @@ const projects = [
       "Developed a data fusion framework combining IMU, LiDAR, and camera streams for robust state estimation. Implemented extended Kalman filtering and tested on mobile robotics platforms. Focused on handling sensor dropouts and timing misalignment.",
     tags: ["Sensor Fusion", "Robotics", "ROS", "Python"],
     status: "Technical Project",
-    github: "https://github.com/akashchohan/sensor-fusion",
+    github: "https://github.com/akashchohan/cautalabs-food-model",
   },
   {
     title: "Spectral Analysis Toolkit for Lab Data",

@@ -23,7 +23,7 @@ const textBlocks: TextBlock[] = [
     id: "research",
     lines: [
       "I explore the intersection of hardware",
-      "and intelligence—building systems that",
+      "and intelligence. Building systems that",
       "sense, process, and decide in real time.",
     ],
     position: "left",
@@ -34,7 +34,7 @@ const textBlocks: TextBlock[] = [
     id: "engineering",
     lines: [
       "From quantum sensing setups to",
-      "edge-deployed models, I design",
+      "edge deployed models, I design",
       "experiments that work in the real world.",
     ],
     position: "right",
