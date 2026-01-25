@@ -13,11 +13,11 @@ const experiences = [
       "Contributing to applied research on imaging systems and AI-driven analysis pipelines. Working on data processing workflows and model evaluation for real-world deployments.",
   },
   {
-    role: "MSc Data Science Student",
-    organization: "University of Surrey",
-    period: "2023 – Present",
+    role: "Random Self Researcher",
+    organization: "Independent",
+    period: "2024 – Present",
     description:
-      "Coursework in machine learning, statistical inference, and data systems. Dissertation research focused on embedded AI and sensor data processing. Engaged in cross-departmental collaborations on experimental systems.",
+      "Alongside formal projects, I independently explore topics across photolithography, neurotechnology, biosciences, semiconductor devices, psychology, and socio-technical systems. This work is self-directed and focused on building conceptual understanding rather than publication.",
   },
   {
     role: "Research Assistant",
