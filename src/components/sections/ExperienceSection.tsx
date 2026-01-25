@@ -8,7 +8,7 @@ const experiences = [
   {
     role: "Research Collaborator",
     organization: "Surrey AI Imaging Ltd",
-    period: "2024 – Present",
+    period: "2026 – Present",
     description:
       "Contributing to applied research on imaging systems and AI-driven analysis pipelines. Working on data processing workflows and model evaluation for real-world deployments.",
   },
@@ -20,11 +20,11 @@ const experiences = [
       "Coursework in machine learning, statistical inference, and data systems. Dissertation research focused on embedded AI and sensor data processing. Engaged in cross-departmental collaborations on experimental systems.",
   },
   {
-    role: "Technical Researcher",
-    organization: "Independent / Academic Projects",
-    period: "2022 – Present",
+    role: "Research Assistant",
+    organization: "GNDU Quantum Lab",
+    period: "2024 – 2025",
     description:
-      "Self-directed work on quantum sensing instrumentation, edge ML deployment, and signal processing tooling. Participated in early-stage discussions with organizations in the space and Earth observation sectors.",
+      "Designed and built a modular, low-cost ODMR quantum sensing system using Silicon Carbide (SiC). The setup integrates a custom RF synthesizer, temperature-controlled laser excitation, optical fluorescence detection, and software lock-in amplification (via Red Pitaya). Using 808 nm optical excitation and RF spin manipulation, I demonstrated room-temperature ODMR and detected spin resonances around ~70 MHz. The system is modular, scalable, and suitable for research and quantum education.",
   },
 ];
 

@@ -6,29 +6,29 @@ import GlassCard from "@/components/ui/GlassCard";
 
 const education = [
   {
-    degree: "Master of Science",
+    degree: "Msc Data Science",
     field: "Data Science",
-    institution: "University Name",
-    location: "City, Country",
-    period: "2023 – 2025",
+    institution: "University of Surrey",
+    location: "Guildford, Surrey",
+    period: "2025 – 2026",
     description:
       "Focus on machine learning, statistical inference, and data systems. Dissertation research on embedded AI and sensor data processing.",
   },
   {
-    degree: "Bachelor of Science",
-    field: "Engineering / Computer Science",
-    institution: "University Name",
-    location: "City, Country",
-    period: "2019 – 2023",
+    degree: "Bsc Computer Science",
+    field: "Computer Science & Engineering",
+    institution: "Guru Nanak Dev University",
+    location: "Amritsar, Punjab",
+    period: "2022 – 2025",
     description:
-      "Core coursework in programming, electronics, signal processing, and mathematics. Final year project on embedded systems.",
+      "Core coursework in programming, electronics, signal processing, and Software Engineering. Final year project on Optically Detected Magnetic Resonance (ODMR).",
   },
   {
-    degree: "Diploma",
-    field: "Technical Field",
-    institution: "Institution Name",
-    location: "City, Country",
-    period: "2017 – 2019",
+    degree: "Three Year Diploma",
+    field: "Computer Science & Engineering",
+    institution: "Mehr Chand Polytechnic College",
+    location: "Jalandhar, Punjab",
+    period: "2019 – 2022",
     description:
       "Foundation in technical skills and practical engineering applications.",
   },
