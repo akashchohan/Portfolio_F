@@ -6,36 +6,44 @@ import GlassCard from "@/components/ui/GlassCard";
 
 const projects = [
   {
-    title: "ODMR-Based Quantum Magnetometry System",
+    title: "CautaLabs: Silent Speech Commands",
     description:
-      "Designed and assembled an optically detected magnetic resonance setup for NV-center magnetometry. Integrated RF generation, optical excitation, and lock-in detection to measure magnetic field variations at microtesla sensitivity. Work included PCB design for signal conditioning and Python-based data acquisition.",
-    tags: ["Quantum Sensing", "RF Systems", "Signal Processing", "Python"],
+      "My independent research programme on private, on-device AI. First project: commands nobody nearby can hear. A skin-contact sensor behind the ear picks up murmured speech, and a speech model fine-tuned on my own recordings turns it into commands for a personal assistant running on a Raspberry Pi 5 and two Jetson Orin Nanos. Started December 2026; the data, models and results will be published openly as they come in.",
+    tags: ["Silent Speech", "Speech Recognition", "Edge AI", "Sensors"],
+    status: "In Progress",
+    github: "https://github.com/akashchohan/cautalabs",
+  },
+  {
+    title: "Modular ODMR Quantum Sensing System (Silicon Carbide)",
+    description:
+      "A low-cost, room-temperature ODMR system built on silicon carbide defects over a six-month research project. An 808 nm laser diode with TEC cooling excites the sample, a photodiode detects the spin-dependent fluorescence, and RF comes from a custom Si5351 + Arduino synthesizer and an ADF4351 GHz source. Lock-in detection runs both in Python and on a Red Pitaya. Observed ODMR dips near 70 MHz; software lock-in improved the signal-to-noise ratio.",
+    tags: ["Quantum Sensing", "RF Systems", "Lock-in Detection", "Python"],
     status: "Research Project",
     github: "https://github.com/akashchohan/modular-odmr-silicon-carbide",
   },
   {
-    title: "Real-Time Edge Inference Engine",
+    title: "Multimodal Food Quality Sensing Prototype",
     description:
-      "Built a low-latency inference pipeline for deploying quantized neural networks on ARM Cortex-M microcontrollers. Optimized memory layout and implemented custom operators to achieve sub-10ms inference on classification tasks. Benchmarked against TensorFlow Lite Micro.",
-    tags: ["Edge AI", "Embedded Systems", "C/C++", "TinyML"],
-    status: "Technical Project",
-    github: "https://github.com/akashchohan/edge-inference",
-  },
-  {
-    title: "Multimodal Sensor Fusion Platform",
-    description:
-      "Developed a data fusion framework combining IMU, LiDAR, and camera streams for robust state estimation. Implemented extended Kalman filtering and tested on mobile robotics platforms. Focused on handling sensor dropouts and timing misalignment.",
-    tags: ["Sensor Fusion", "Robotics", "ROS", "Python"],
-    status: "Technical Project",
+      "A Raspberry Pi 5 sensing rig for food spoilage analysis. It combines dual NoIR cameras under 730, 850 and 940 nm illumination, an AS7343 multispectral sensor, an MLX90614 infrared thermometer, a BME690 VOC sensor and a VL53L8CX 8x8 time-of-flight sensor, logged together into one dataset schema. Hardware bring-up, power design and the measurement protocol are documented in build logs.",
+    tags: ["Sensor Fusion", "Spectroscopy", "Raspberry Pi", "Data Collection"],
+    status: "Prototype",
     github: "https://github.com/akashchohan/cautalabs-food-model",
   },
   {
-    title: "Spectral Analysis Toolkit for Lab Data",
+    title: "Edge AI Hardware Benchmark",
     description:
-      "Created a modular Python library for processing spectroscopy data—FFT analysis, peak detection, baseline correction, and automated report generation. Used in active research for characterizing optical and RF spectra from experimental setups.",
-    tags: ["Signal Processing", "Scientific Python", "Data Pipelines"],
-    status: "Open Source",
-    github: "https://github.com/akashchohan/spectral-toolkit",
+      "A benchmark harness for model inference latency on edge devices. First result: MobileNetV2 at 12 ms average inference on an M1 MacBook. Jetson Orin Nano and Raspberry Pi runs are next.",
+    tags: ["Edge AI", "PyTorch", "Benchmarking"],
+    status: "In Progress",
+    github: "https://github.com/akashchohan/edge-ai-hardware-benchmark",
+  },
+  {
+    title: "Cloud Motion Tracking for Earth Observation",
+    description:
+      "An OpenCV optical-flow prototype that estimates cloud displacement between consecutive satellite images, as a first step towards wind-vector estimation.",
+    tags: ["Computer Vision", "Optical Flow", "Earth Observation", "OpenCV"],
+    status: "Prototype",
+    github: "https://github.com/akashchohan/cloud-motion-tracking-eo",
   },
 ];
 
