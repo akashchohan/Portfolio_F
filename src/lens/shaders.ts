@@ -46,6 +46,7 @@ vec2 film(vec2 s) { return uCam.xy + (s - uAnchor) / uCam.z; }
 vec2 uvOf(vec2 f) { return vec2((f.x - uCrop.x) / uCrop.y, f.y / uCrop.z); }
 
 vec3 frame(vec2 uv, float lod) {
+  if (uMix <= 0.0) return textureLod(uA, uv, lod).rgb;
   return mix(textureLod(uA, uv, lod).rgb, textureLod(uB, uv, lod).rgb, uMix);
 }
 
@@ -127,11 +128,11 @@ float radiusAt(float a) {
 
 void main() {
   vec2 s = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
-  vec3 c = natural(s);
-
   vec2 p = s - uLens.xy;
   float r = uLens.z * radiusAt(atan(p.y, p.x)), d = length(p) - r, q = length(p) / max(r, 1.0);
   float round_ = 1.0 - uLens.w;
+  // Behind the glass nothing else can be seen, so it is not worked out there.
+  vec3 c = uLens.z > 1.0 && d < -1.0 ? DARK : natural(s);
 
   if (uLens.z > 1.0) {
     // The lens throws a soft shadow.
@@ -142,14 +143,14 @@ void main() {
       // Thick glass: a little larger in the middle, bent hard at the rim, where colours part.
       float bend = mix(1.0, 0.86 + 0.10 * q * q - 0.42 * pow(q, 9.0), round_ * uGlow);
       vec2 at = uLens.xy + p * bend;
-      vec3 g = seen(at);
-      float part = 0.05 * pow(q, 5.0) * round_ * uGlow;
-      if (part > 0.002) { g.r = seen(uLens.xy + p * (bend + part)).r; g.b = seen(uLens.xy + p * (bend - part)).b; }
+      float open = smoothstep(uIris.z, uIris.z - max(3.0 * uPx, uIris.z * 0.10), length(s - uIris.xy));
+      vec3 g = open < 1.0 ? seen(at) : DARK;
+      float part = max(0.058 * pow(q, 5.0) - 0.008, 0.0) * round_ * uGlow;
+      if (part > 0.0) { g.r = seen(uLens.xy + p * (bend + part)).r; g.b = seen(uLens.xy + p * (bend - part)).b; }
 
       g = mix(g, vec3(0.03, 0.016, 0.07), uVeil);
 
       // The opening: real satellite data, seen as if through a window.
-      float open = smoothstep(uIris.z, uIris.z - max(3.0 * uPx, uIris.z * 0.10), length(s - uIris.xy));
       if (open > 0.0) {
         vec3 land = texture(uHeat, 0.5 + (s - uLens.xy) / uHeatSize).rgb;
         g = mix(g, land, open);

@@ -78,8 +78,8 @@ a:hover { text-decoration-thickness: 4px; }
 
 /* Upright screens: the face on top, the name below it. */
 @media (max-aspect-ratio: 1/1) {
-  .lens-poster { width: calc(100vw * 960 / 470); height: auto; max-width: none; left: calc(-245vw * 100 / 470); inset-block: 0 auto; -webkit-mask: linear-gradient(#000 72%, transparent 99%); mask: linear-gradient(#000 72%, transparent 99%); }
-  .lens-name { inset: auto 0 calc(100lvh - 100svh + 142px); flex-direction: column; font-size: min(36vw, 22vh); line-height: 0.79; }
+  .lens-poster { width: calc(100vw * 960 / 470); height: auto; max-width: none; left: calc(-245vw * 100 / 470); inset-block: calc(-72vw * 100 / 470) auto; -webkit-mask: linear-gradient(#000 72%, transparent 99%); mask: linear-gradient(#000 72%, transparent 99%); }
+  .lens-name { inset: auto 0 calc(100lvh - 100svh + 142px); flex-direction: column; font-size: min(34.5vw, 19.5vh); line-height: 0.79; }
   .lens-name span + span { font-size: 0.815em; }
   .lens-say { bottom: calc(100lvh - 100svh + 24px); }
   .lens-say b, .lens-say b + b { display: block; font-size: min(21.4vw, 13vh); }
@@ -115,10 +115,7 @@ a:hover { text-decoration-thickness: 4px; }
 
 /* ---------- Contact ---------- */
 .contact { position: relative; padding: 90px var(--gut) max(28px, env(safe-area-inset-bottom)); background: var(--dark); }
-.contact-mail { display: inline-flex; align-items: center; min-height: 72px; margin-bottom: 36px; padding: 0 1.5em; border-radius: 99px; font-size: clamp(22px, 2vw, 32px); font-weight: 700; letter-spacing: -0.01em; text-decoration: none; color: var(--dark); background: linear-gradient(90deg, #c3e2ff, #f3efe9 50%, #ffd9b8); transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1); }
-.contact-mail:hover { transform: scale(1.05); }
-.contact-mail:active { transform: scale(0.98); }
-.contact ul { display: flex; flex-wrap: wrap; gap: 0 1em; font-size: clamp(24px, 2.6vw, 44px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+.contact ul { display: flex; flex-wrap: wrap; gap: 0 1em; font-size: clamp(26px, 3.4vw, 58px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* ---------- Shared by the project screens ---------- */
 main h2 { text-wrap: balance; }
@@ -131,7 +128,7 @@ main h2 { text-wrap: balance; }
 
 /* ---------- Heat and magnetism: two pictures, one lens ---------- */
 .look { position: relative; height: 250vh; }
-.look-stage { --x: 62%; --y: 40%; --r: 21vh; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.look-stage { --x: 62%; --y: 40%; --r: 21vh; -webkit-touch-callout: none; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .look-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .look-heat img { image-rendering: pixelated; object-position: 78% 50%; }
 .look-stage { background: var(--dark); }
@@ -139,6 +136,13 @@ main h2 { text-wrap: balance; }
 .look-lab .look-out { filter: grayscale(1) brightness(0.2) contrast(1.15); }
 .look-lab .look-stage::after { background: linear-gradient(to top, var(--dark) 11%, rgb(7 6 9 / 0.35) 27%, transparent 40%); }
 .look-in { position: absolute; inset: 0; clip-path: circle(var(--r) at var(--x) var(--y)); }
+.look-under { position: absolute; inset: 0; }
+/* With JavaScript the lens is a round window that only slides and grows: cheap for phones. */
+[data-live] .look-in { inset: 0 auto auto 0; width: calc(var(--own) * 2); height: calc(var(--own) * 2); clip-path: none; border-radius: 50%; overflow: hidden; will-change: transform; }
+[data-live] .look-under { inset: 0 auto auto 0; width: var(--w); height: var(--h); transform-origin: 0 0; will-change: transform; }
+[data-live] .look-ring { left: 0; top: 0; width: calc(var(--own) * 2); height: calc(var(--own) * 2); transition: opacity 0.3s; will-change: transform; }
+[data-live][data-open="yes"] .look-ring { opacity: 0; }
+[data-live] .look-handle { left: 0; top: 0; }
 .look-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(7 6 9 / 0.94) 0%, rgb(7 6 9 / 0.7) 26%, transparent 56%); }
 .look-ring { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #fff; pointer-events: none; }
 .look-ring i, .look-tag { font-style: normal; font-size: 14px; font-weight: 600; line-height: 1.2; padding: 0.3em 0.7em; white-space: nowrap; background: rgb(7 6 9 / 0.82); border-radius: 3px; }
@@ -162,6 +166,11 @@ main h2 { text-wrap: balance; }
 .chain[data-on] li { position: absolute; inset: 0; height: auto; clip-path: circle(0% at 68% 40%); transition: clip-path 0.95s cubic-bezier(0.6, 0, 0.2, 1); }
 .chain[data-on] li[data-shown] { clip-path: circle(120% at 68% 40%); }
 .chain[data-on] .chain-words { bottom: calc(100lvh - 100svh + 112px); }
+/* Phones: the next part fades in. Cutting a growing circle out of a large photo is slow there. */
+@media (pointer: coarse) {
+  .chain[data-on] li { clip-path: none; opacity: 0; transition: opacity 0.45s; will-change: opacity; }
+  .chain[data-on] li[data-shown] { clip-path: none; opacity: 1; }
+}
 .chain-line { position: absolute; z-index: 3; left: var(--gut); right: var(--gut); bottom: calc(100lvh - 100svh + 22px); display: flex; justify-content: space-between; }
 .chain-line::before, .chain-line::after { content: ""; position: absolute; top: 8px; left: 8px; right: 8px; height: 2px; background: rgb(255 255 255 / 0.35); }
 .chain-line::after { background: #fff; transform: scaleX(var(--at)); transform-origin: left; transition: transform 0.95s cubic-bezier(0.6, 0, 0.2, 1); }
@@ -177,6 +186,7 @@ main h2 { text-wrap: balance; }
 .rig { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 5vw; min-height: 100vh; padding: 110px var(--gut) 70px; }
 .rig-lens { position: relative; width: min(100%, 82vh); aspect-ratio: 1; justify-self: center; border-radius: 50%; overflow: hidden; border: 2px solid #fff; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .rig-lens img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.rig-lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .rig-lens::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 52%, rgb(7 6 9 / 0.82) 100%); }
 .rig h2 { font-size: min(17vw, 34vh); }
 .rig-words { display: grid; gap: 26px; }

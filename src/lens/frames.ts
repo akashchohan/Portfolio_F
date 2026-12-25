@@ -9,6 +9,11 @@ export class Frames {
   private files = new Map<number, Blob>();
   private textures = new Map<number, WebGLTexture>();
   private busy = new Set<number>();
+  private waiting = new Map<number, ImageBitmap>();   // unpacked, not yet on the graphics card
+  private spare: WebGLTexture[] = [];
+  private wanted: number[] = [];
+  private before = 0;
+  private way = 1;
   private stopped = false;
   readonly list: number[] = [];
   private keep: Set<number>;
@@ -44,7 +49,7 @@ export class Frames {
         const r = await fetch(frameFile(this.kind, n));
         if (!r.ok) throw new Error(String(r.status));
         this.files.set(n, await r.blob());
-        if (this.keep.has(n)) this.unpack(n);
+        if (this.keep.has(n) && !this.wanted.includes(n)) this.wanted.push(n);
         this.changed();
         return;
       } catch { /* a missing frame is skipped: its neighbour is shown */ }
@@ -52,15 +57,29 @@ export class Frames {
   }
 
   private async unpack(n: number) {
-    const file = this.files.get(n);
-    if (!file || this.busy.has(n) || this.textures.has(n)) return;
     this.busy.add(n);
     try {
-      const picture = await createImageBitmap(file);
-      if (!this.stopped) this.textures.set(n, upload(this.gl, picture, true));
-      picture.close();
+      const picture = await createImageBitmap(this.files.get(n)!);
+      if (this.stopped) picture.close(); else this.waiting.set(n, picture);
       this.changed();
-    } finally { this.busy.delete(n); }
+    } catch { this.files.delete(n); } finally { this.busy.delete(n); }
+  }
+
+  /**
+   * Called once for each drawn picture. Unpacking film is heavy work, so it is spread out:
+   * two at a time, the nearest first, and only one is handed to the graphics card at once.
+   * Says if there is more to do.
+   */
+  work(): boolean {
+    const missing = this.wanted.filter((n) => this.files.has(n) && !this.textures.has(n));
+    for (const n of missing) { if (this.busy.size + this.waiting.size >= 2) break; if (!this.busy.has(n) && !this.waiting.has(n)) this.unpack(n); }
+    const next = missing.find((n) => this.waiting.has(n)) ?? this.waiting.keys().next().value;
+    if (next === undefined) return false;
+    const picture = this.waiting.get(next)!;
+    this.waiting.delete(next);
+    this.textures.set(next, upload(this.gl, picture, true, this.spare.pop()));
+    picture.close();
+    return true;
   }
 
   /**
@@ -70,9 +89,10 @@ export class Frames {
    */
   at(moment: number, blend: number): { a: WebGLTexture; b: WebGLTexture; mix: number; na: number; nb: number } | null {
     const even = this.list.length > 3, step = even ? this.list[1] - this.list[0] : 1;
-    if (!even) for (const n of this.list) this.unpack(n);
     const i = Math.min(moment / step, this.list.length - 1), lo = this.list[Math.floor(i)], hi = this.list[Math.ceil(i)];
-    for (let k = -2; k <= 5; k++) { const n = this.list[Math.floor(i) + k]; if (n !== undefined) this.unpack(n); }
+    if (moment !== this.before) { this.way = moment > this.before ? 1 : -1; this.before = moment; }
+    if (!even || this.room >= this.list.length) this.wanted = [...this.list].sort((x, y) => Math.abs(x - moment) - Math.abs(y - moment));
+    else this.wanted = [0, 1, 2, -1, 3, 4, 5, -2].map((k) => this.list[(this.way > 0 ? Math.floor(i) : Math.ceil(i)) + k * this.way]).filter((n) => n !== undefined).concat(Array.from(this.keep));
     this.forget(moment);
     const a = this.textures.get(lo), b = this.textures.get(hi);
     if (even && a && b) return { a, b, mix: smooth((i - Math.floor(i) - 0.5 + blend) / (2 * blend)), na: lo, nb: hi };
@@ -86,17 +106,22 @@ export class Frames {
   private forget(moment: number) {
     if (this.textures.size <= this.room) return;
     const far = Array.from(this.textures.keys()).filter((n) => !this.keep.has(n)).sort((x, y) => Math.abs(y - moment) - Math.abs(x - moment));
-    while (this.textures.size > this.room && far.length) { const n = far.shift()!; this.gl.deleteTexture(this.textures.get(n)!); this.textures.delete(n); }
+    while (this.textures.size > this.room && far.length) { const n = far.shift()!; this.spare.push(this.textures.get(n)!); this.textures.delete(n); }
   }
 
-  stop() { this.stopped = true; }
+  stop() {
+    this.stopped = true;
+    this.waiting.forEach((p) => p.close()); this.waiting.clear();
+    this.textures.forEach((t) => this.gl.deleteTexture(t)); this.textures.clear(); this.spare.forEach((t) => this.gl.deleteTexture(t));
+  }
 }
 
 const smooth = (t: number) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
-export function upload(gl: WebGL2RenderingContext, picture: TexImageSource, small = false): WebGLTexture {
-  const t = gl.createTexture()!;
+export function upload(gl: WebGL2RenderingContext, picture: TexImageSource, small = false, again?: WebGLTexture): WebGLTexture {
+  const t = again ?? gl.createTexture()!;
   gl.bindTexture(gl.TEXTURE_2D, t);
+  if (again) { gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, picture); if (small) gl.generateMipmap(gl.TEXTURE_2D); return t; }
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
   if (small) gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, small ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
