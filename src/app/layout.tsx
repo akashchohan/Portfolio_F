@@ -1,26 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font" });
+
+const line = "I build sensors and AI for things people can’t sense.";
+
 export const metadata: Metadata = {
-  title: "Akash Chohan | Intelligent Sensing & Embedded AI",
-  description: "MSc Data Science researcher specializing in intelligent sensing, embedded AI, and experimental systems. Exploring quantum sensing, edge computing, and hardware-software co-design.",
-  keywords: ["Akash Chohan", "Data Science", "Embedded AI", "Intelligent Sensing", "Quantum Sensing", "Edge AI", "University of Surrey"],
+  metadataBase: new URL("https://akashchohan.com"),
+  title: { default: "Akash Chohan", template: "%s · Akash Chohan" },
+  description: `${line} Edge AI Researcher at Surrey AI Imaging, Harwell Campus, England.`,
   authors: [{ name: "Akash Chohan" }],
-  openGraph: {
-    title: "Akash Chohan | Intelligent Sensing & Embedded AI",
-    description: "MSc Data Science researcher specializing in intelligent sensing, embedded AI, and experimental systems.",
-    type: "website",
-  },
+  openGraph: { title: "Akash Chohan", description: line, type: "website", images: ["/portrait/wide/000.webp"] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#070609", viewportFit: "cover" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={archivo.variable}>
       <body>
         {children}
         <Analytics />
