@@ -56,7 +56,7 @@ export default function Home() {
               <li><b>2026, now</b><span>Surrey AI Imaging<i>Edge AI Researcher, Harwell Campus</i></span></li>
               <li><b>2025 to 2026</b><span>University of Surrey<i>MSc Data Science</i></span></li>
               <li><b>2024 to 2025</b><span>GNDU Quantum Lab<i>Research assistant</i></span></li>
-              <li><b>2022 to 2025</b><span>Guru Nanak Dev University<i>BSc Computer Science</i></span></li>
+              <li><b>2022 to 2025</b><span>Guru Nanak Dev University<i>BTech Computer Science and Engineering</i></span></li>
               <li><b>2019 to 2022</b><span>Mehr Chand Polytechnic College<i>Diploma, Computer Science and Engineering</i></span></li>
             </ol>
           </div>
